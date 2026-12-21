@@ -6,7 +6,7 @@ and a diagonal two-tone background.
 
 - **Live demo:** https://github.com/mirbeksalijanov/To-do-list
 - **Figma design:** https://www.figma.com/design/8olDHUsjr2UritRbywxNPE/Simple-to-do-list--Community-
-- **Presentation:** [add your Google Drive link]
+- **Presentation:** https://docs.google.com/presentation/d/1lzyu9N0sZsFKHKYhPTXs5a0gB5JFU6E0WdlPQK3fFRU/edit?usp=sharing
 
 ## Features
 
