@@ -92,4 +92,4 @@ todo-app/
 
 ## Author
 
-[Your name], group [group]
+Salijanov Mirbek, group SCA 25A
