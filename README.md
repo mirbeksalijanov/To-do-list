@@ -4,7 +4,7 @@ A to-do list website with API integration. The design follows the Figma mockup
 **"Simple to-do list (Community)"**: light and dark cards, Rubik font, blue checkboxes
 and a diagonal two-tone background.
 
-- **Live demo:** [add your GitHub Pages link]
+- **Live demo:** https://github.com/mirbeksalijanov/To-do-list
 - **Figma design:** https://www.figma.com/design/8olDHUsjr2UritRbywxNPE/Simple-to-do-list--Community-
 - **Presentation:** [add your Google Drive link]
 
