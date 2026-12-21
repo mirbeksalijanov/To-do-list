@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="To-Do List app with API integration">
+  <title>Things to do</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <h1 class="visually-hidden">To-Do List</h1>
+
+    <!-- Light and dark cards from the Figma mockup. The content is built by script.js.
+         Delete one <article> if you want to show only one card. -->
+    <article class="card card--light" data-card></article>
+    <article class="card card--dark" data-card></article>
+
+    <p id="status" class="status" role="status" hidden></p>
+    <noscript><p class="status">Please enable JavaScript to use this app.</p></noscript>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+/* Design tokens taken from the Figma file "Simple to-do list (Community)" */
+:root {
+  --black-90: #161717;
+  --black: #333333;
+  --black-30: #b4b4b4;
+  --white: #ffffff;
+  --blue: #29abe2;
+  --page-light: #f5f5f5;
+  --muted: #8c8c8c;
+  --high: #e85d5d;
+  --medium: #f2a93b;
+  --low: #4fb866;
+  --font-main: "Rubik", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: var(--font-main); }
+
+/* Page background: dark and light halves split by a diagonal, as in the mockup */
+.stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 88px;
+  padding: 40px 20px 80px;
+  background: linear-gradient(120deg, var(--black) 50%, var(--page-light) 50%);
+}
+
+/* ---------- Card ---------- */
+.card {
+  width: 548px;
+  padding: 48px;
+  border-radius: 16px;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.1);
+}
+.card--light { background: var(--white); color: var(--black-90); }
+.card--dark  { background: var(--black); color: var(--white); }
+
+.card__title {
+  padding: 16px;
+  font-size: 36px;
+  line-height: 48px;
+  font-weight: 500;
+}
+
+/* ---------- Progress ---------- */
+.progress { padding: 0 16px 8px; }
+.progress__text { font-size: 18px; color: var(--muted); margin-bottom: 8px; }
+.progress__track {
+  height: 6px; border-radius: 3px; overflow: hidden;
+  background: rgba(180, 180, 180, 0.35);
+}
+.progress__fill {
+  height: 100%; width: 0; background: var(--blue);
+  transition: width 0.25s ease;
+}
+
+/* ---------- Filters ---------- */
+.filters { display: flex; gap: 20px; padding: 8px 16px 0; }
+.filters__btn {
+  padding: 4px 0; border: none; background: none; cursor: pointer;
+  font: inherit; font-size: 18px; color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.filters__btn:hover { color: var(--blue); }
+.filters__btn--active { color: var(--blue); border-bottom-color: var(--blue); }
+
+/* ---------- List ---------- */
+.card__list { list-style: none; margin-top: 8px; }
+.card__empty { padding: 16px; font-size: 22px; color: var(--muted); }
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px;
+}
+.item--indent { padding-left: 64px; }
+
+.item__body { flex: 1; min-width: 0; }
+.item__text {
+  display: block;
+  font-size: 32px;
+  font-weight: 400;
+  word-break: break-word;
+}
+.item--done .item__text { text-decoration: line-through; }
+
+.item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+.item__due { font-size: 16px; color: var(--muted); }
+.item__due--overdue { color: var(--high); font-weight: 500; }
+
+.tag {
+  padding: 2px 10px; border: none; border-radius: 10px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 500;
+}
+.tag--high   { color: var(--high);   background: rgba(232, 93, 93, 0.14); }
+.tag--medium { color: var(--medium); background: rgba(242, 169, 59, 0.16); }
+.tag--low    { color: var(--low);    background: rgba(79, 184, 102, 0.16); }
+
+/* Custom checkbox: 48px square, grey border, blue when checked */
+.item__check {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--black-30);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+.item__check:checked {
+  border-color: var(--blue);
+  background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M12 25l8 8 16-17' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.item__check:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* Small buttons that appear on hover */
+.item__actions { display: flex; gap: 4px; opacity: 0; transition: opacity 0.15s; }
+.item:hover .item__actions,
+.item:focus-within .item__actions { opacity: 1; }
+.item__btn {
+  width: 32px; height: 32px;
+  border: none; background: none; cursor: pointer;
+  font: inherit; font-size: 20px; color: var(--black-30);
+}
+.item__btn:hover { color: var(--blue); }
+
+/* ---------- Add form ---------- */
+.card__add { padding: 16px; }
+.card__add-title {
+  width: 100%;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 3px solid var(--black-30);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 32px;
+  outline: none;
+}
+.card__add-title::placeholder { color: var(--black-30); }
+.card__add-title:focus { border-bottom-color: var(--blue); }
+
+.card__add-row { display: flex; gap: 12px; margin-top: 16px; }
+.card__add-row input,
+.card__add-row select {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 2px solid var(--black-30);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+}
+.card__add-row input { flex: 1; }
+.card--dark .card__add-row select option { color: var(--black-90); }
+.card--dark input[type="date"] { color-scheme: dark; }
+.card__add-row button {
+  padding: 8px 22px; border: none; border-radius: 10px; cursor: pointer;
+  background: var(--blue); color: var(--white);
+  font: inherit; font-size: 18px; font-weight: 500;
+}
+.card__add-row button:hover { filter: brightness(1.08); }
+
+.card__clear {
+  margin: 8px 16px 0; padding: 4px 0; border: none; background: none; cursor: pointer;
+  font: inherit; font-size: 16px; color: var(--muted);
+}
+.card__clear:hover { color: var(--high); }
+
+/* ---------- Status message ---------- */
+.status {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  max-width: 90vw; padding: 10px 20px; border-radius: 16px;
+  background: var(--black); color: var(--white); font-size: 18px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.status--error { background: #c0392b; }
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (hover: none) { .item__actions { opacity: 1; } }
+
+@media (max-width: 1250px) {
+  .stage { flex-direction: column; gap: 48px; }
+}
+@media (max-width: 600px) {
+  .card { width: 100%; padding: 24px; }
+  .card__title { font-size: 28px; }
+  .item { gap: 16px; padding: 12px 8px; }
+  .item--indent { padding-left: 32px; }
+  .item__text, .card__add-title { font-size: 22px; }
+  .item__check { width: 36px; height: 36px; }
+  .card__add-row { flex-wrap: wrap; }
+}
